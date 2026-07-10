@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://src/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/training/training_dummy.tscn" id="3_dummy"]
+[ext_resource type="Script" path="res://src/echo/echo_recorder.gd" id="4_recorder"]
+[ext_resource type="Script" path="res://src/echo/echo_manager.gd" id="5_manager"]
+[ext_resource type="Script" path="res://src/ui/debug_hud.gd" id="6_hud"]
+
+[node name="Main" type="Node2D"]
+process_physics_priority = 100
+script = ExtResource("1_main")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+enabled = true
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+process_physics_priority = -100
+position = Vector2(640, 360)
+
+[node name="TrainingDummies" type="Node2D" parent="."]
+
+[node name="DummyLeft" parent="TrainingDummies" instance=ExtResource("3_dummy")]
+position = Vector2(350, 265)
+
+[node name="DummyRight" parent="TrainingDummies" instance=ExtResource("3_dummy")]
+position = Vector2(930, 265)
+
+[node name="DummyLower" parent="TrainingDummies" instance=ExtResource("3_dummy")]
+position = Vector2(640, 520)
+
+[node name="EchoRecorder" type="Node" parent="."]
+script = ExtResource("4_recorder")
+
+[node name="EchoManager" type="Node" parent="."]
+script = ExtResource("5_manager")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")

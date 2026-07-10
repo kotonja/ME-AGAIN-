@@ -1,0 +1,20 @@
+# Godot 4 generated/imported data
+.godot/
+
+# Legacy Godot import cache (harmless if absent)
+.import/
+
+# Export credentials are machine-local and may contain secrets
+export_credentials.cfg
+
+# Editor and operating-system noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Crash and temporary files
+*.log
+*.tmp
+*.temp
