@@ -75,6 +75,8 @@ The deterministic smoke drives a real player route and strike before node physic
 
 `.github/workflows/m1-validation.yml` runs on `main`, `codex/**`, pull requests into `main`, and manual dispatch. It downloads the official standard Linux x86_64 Godot 4.7 asset, verifies the release-published SHA-512, verifies the exact engine version, then runs import, all three suites, and a tracked-source cleanliness check.
 
+The first hosted validation completed successfully on commit `8b537897c853e533e65a3b4fe0fd294237306f2e`: [M1 Godot Validation run 29066522842](https://github.com/kotonja/ME-AGAIN-/actions/runs/29066522842). Every workflow step passed, including the official-engine hash check, exact-version check, clean import, model tests, integration tests, 35-second smoke, and tracked-source cleanliness gate.
+
 The workflow uses no export templates, .NET build, third-party Godot package, or committed engine binary. Generated `.godot/` cache data remains ignored. Godot 4.7-generated `*.gd.uid` source sidecars are versioned so resource identities remain stable across Windows and CI imports.
 
 ## Interactive validation boundary
