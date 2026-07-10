@@ -134,25 +134,31 @@ Deliver a parser-clean, testable, playable offline laboratory that proves one in
 
 ## M1 completion checklist
 
-- [ ] Godot project imports and opens without parser errors.
-- [ ] Main scene launches.
-- [ ] Player movement is normalized, responsive, and arena-bounded.
-- [ ] Ink Strike is visible, cooldown-limited, and hits dummies once per activation.
-- [ ] Dummies show stable impact and knockback feedback.
-- [ ] A completed echo recording is created every eight seconds without drift.
-- [ ] Echo movement and strikes replay at the recorded timing.
-- [ ] Echo attacks can knock back the live player with post-hit protection.
-- [ ] Echo bodies do not block movement.
-- [ ] Only three echoes remain; the fourth replaces the oldest.
+- [x] Godot project imports and opens without parser errors.
+- [x] Main scene launches.
+- [x] Player movement is normalized, responsive, and arena-bounded in engine integration.
+- [x] Ink Strike is cooldown-limited and hits dummies once per activation; visible feel remains a human check.
+- [x] Dummies receive stable impact and bounded knockback in engine integration.
+- [x] A completed echo recording is created every eight seconds without drift.
+- [x] Echo movement and strikes replay at recorded timing in the deterministic smoke.
+- [x] Echo attacks can knock back the live player with post-hit protection.
+- [x] Echo bodies do not block movement.
+- [x] Only three echoes remain; the fourth replaces the oldest.
 - [ ] F1 diagnostics are useful and observational.
-- [ ] Repeated `R` resets restore the complete lab cleanly.
-- [ ] Required automated tests pass headlessly.
+- [x] Repeated `R` resets restore the complete lab cleanly in integration and full smoke.
+- [x] Required model, integration, and smoke tests pass headlessly.
 - [ ] Interactive checks are completed or explicitly marked unverified.
-- [ ] README run/test commands match the detected executable.
-- [ ] No external dependency, asset, license, or post-M1 feature was added.
+- [x] README run/test commands match the validated Godot 4.7 command surface.
+- [x] No external dependency, asset, license, or post-M1 feature was added.
 
 ## Implementation handoff — 2026-07-09
 
 The M1 project structure and gameplay code have been implemented through step M. A dependency-free runner declares all required automated checks, and a separate repository-level static audit passed 46 of 46 checks covering file presence, settings, inputs, resource references, scene headers, constants, test declarations, UTF-8 validity, and the absence of external assets.
 
-Godot 4.7 stable was not installed or discoverable on the creation machine, so the parser/import gate, headless test results, runtime launch, visual behavior, input feel, echo cadence observations, collision outcomes, and repeated-reset playtest remain unverified. The checklist intentionally remains unchecked until those engine-backed gates are run; this handoff is PARTIAL rather than a milestone-completion claim.
+At the original implementation handoff, Godot 4.7 stable was not installed or discoverable, so the parser/import gate, headless test results, runtime launch, visual behavior, input feel, echo cadence observations, collision outcomes, and repeated-reset playtest were unverified. The checklist therefore remained unchecked at that time, and the handoff was correctly reported as PARTIAL rather than as milestone completion.
+
+## Engine validation handoff — 2026-07-09
+
+The official portable Godot `4.7.stable.official.5b4e0cb0f` build now imports the project cleanly. Model tests pass `11/11`, scene/physics integration passes `7/7`, and the asserted 2,100-tick smoke passes `6/6`, including exact 8/16/24/32-second boundaries, recorded combat replay, three-echo replacement, arena bounds, and repeated reset. See [`M1_VALIDATION.md`](M1_VALIDATION.md) for reproducible evidence.
+
+The remaining unchecked items are intentionally human-facing: F1 usefulness and the recorded interactive playtest session. No later milestone work is authorized by this validation result.

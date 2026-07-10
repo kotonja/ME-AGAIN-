@@ -1,0 +1,73 @@
+name: M1 Godot Validation
+
+on:
+  push:
+    branches:
+      - main
+      - "codex/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: m1-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-m1:
+    name: Godot 4.7 parser, tests, and smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: 4.7-stable
+      GODOT_ARCHIVE: Godot_v4.7-stable_linux.x86_64.zip
+      GODOT_SHA512: b639ca9c1ddea39bb3df89bd5283a51ca6047467abe6b25e9436566f2b2082ede633025073989ecf39c7d5d3c2493d80ea13e3af6dd5e261bbf89e462d6d2214
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Download official Godot 4.7 stable
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/$GODOT_ARCHIVE"
+          download_url="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/$GODOT_ARCHIVE"
+          curl --fail --location --retry 3 --retry-all-errors \
+            "$download_url" \
+            --output "$archive_path"
+          echo "$GODOT_SHA512  $archive_path" | sha512sum --check --strict
+          unzip -q "$archive_path" -d "$RUNNER_TEMP/godot"
+          godot_path="$RUNNER_TEMP/godot/Godot_v4.7-stable_linux.x86_64"
+          chmod +x "$godot_path"
+          echo "GODOT=$godot_path" >> "$GITHUB_ENV"
+
+      - name: Verify exact engine version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$($GODOT --version)"
+          echo "$version"
+          grep --extended-regexp '^4\.7\.stable\.official\.' <<< "$version"
+
+      - name: Import project and parse scripts/scenes
+        run: $GODOT --headless --editor --path "$GITHUB_WORKSPACE" --quit
+
+      - name: Run model tests
+        run: $GODOT --headless --path "$GITHUB_WORKSPACE" --script res://tests/run_tests.gd
+
+      - name: Run scene and physics integration tests
+        run: $GODOT --headless --path "$GITHUB_WORKSPACE" --fixed-fps 60 --script res://tests/run_integration_tests.gd
+
+      - name: Run deterministic 35-second M1 smoke
+        run: $GODOT --headless --single-threaded-scene --path "$GITHUB_WORKSPACE" --fixed-fps 60 --script res://tests/run_smoke_35s.gd
+
+      - name: Confirm validation did not modify tracked sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code

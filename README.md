@@ -14,23 +14,31 @@ The current milestone is **M1 — Echo Lab**: one human-controlled player, train
 
 ## Run and test
 
-Run these commands from the repository root:
+M1 has been validated with the official standard Godot `4.7.stable.official.5b4e0cb0f` build. The validated portable Windows commands are:
 
 ```powershell
+$Godot = Join-Path $env:LOCALAPPDATA 'ME_AGAIN_Tools\Godot\4.7\Godot_v4.7-stable_win64_console.exe'
+
 # Open the project in the editor.
-godot --editor --path .
+& $Godot --editor --path .
 
 # Import the project and validate scripts/scenes without opening a window.
-godot --headless --editor --path . --quit
+& $Godot --headless --editor --path . --quit
 
 # Launch the main scene directly.
-godot --path .
+& $Godot --path .
 
 # Run the project test suite headlessly.
-godot --headless --path . --script res://tests/run_tests.gd
+& $Godot --headless --path . --script res://tests/run_tests.gd
+
+# Run real scene/physics integration tests.
+& $Godot --headless --path . --fixed-fps 60 --script res://tests/run_integration_tests.gd
+
+# Run the deterministic 2,100-tick / 35-second M1 smoke.
+& $Godot --headless --single-threaded-scene --path . --fixed-fps 60 --script res://tests/run_smoke_35s.gd
 ```
 
-No Godot executable was detected on the creation machine. The commands above are the exact project commands once the Godot 4.7 stable executable is available as `godot` on `PATH`; until then, they exit before importing the project. No engine or other software was downloaded automatically.
+The portable engine is stored outside the repository and was not added to the system `PATH`. On another machine, point `$Godot` or `godot` to the official standard Godot 4.7 executable. See [`docs/M1_VALIDATION.md`](docs/M1_VALIDATION.md) for hashes, exact results, and CI behavior, and [`docs/M1_PLAYTEST_CHECKLIST.md`](docs/M1_PLAYTEST_CHECKLIST.md) for the human review gate.
 
 ## Controls
 

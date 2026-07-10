@@ -89,3 +89,19 @@ This is an append-only record of decisions that affect implementation. Changes s
 **Rationale:** These systems are the minimum needed to test the core risk.
 
 **Consequence:** Golden Pen, match rules, bots, local multiplayer, online play, progression, monetization, social features, and content expansion remain deferred.
+
+## 2026-07-09 — Official portable Godot validates M1
+
+**Decision:** Validate M1 with the official portable standard GDScript Godot 4.7 stable build rather than a system-wide or .NET installation.
+
+**Rationale:** A pinned official engine makes parser, runtime, and physics evidence reproducible without changing the user’s permanent `PATH` or adding engine binaries to the repository.
+
+**Consequence:** Validation records the release URL, exact version, ZIP and executable hashes, and keeps all downloaded engine files outside Git.
+
+## 2026-07-09 — CI runs the complete M1 validation stack
+
+**Decision:** GitHub Actions downloads the official Godot 4.7 standard Linux x86_64 asset, verifies its release SHA-512, imports the project, and runs model, scene/physics, and 35-second smoke suites.
+
+**Rationale:** M1 must not return to an unverified state after later maintenance.
+
+**Consequence:** Pull requests and pushes to `main` or `codex/**` fail when parser, deterministic mechanics, full echo lifecycle, or tracked-source cleanliness regresses. Generated `.godot/` cache stays ignored, while Godot-generated `*.gd.uid` source sidecars are versioned for stable resource identity.

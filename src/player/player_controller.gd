@@ -57,6 +57,8 @@ func receive_hit(direction: Vector2, speed: float, source: Node) -> bool:
 	var safe_direction: Vector2 = direction.normalized()
 	if safe_direction.length_squared() <= 0.000001:
 		safe_direction = -facing
+	# Knockback interrupts lunge control, while an already-started attack area
+	# finishes its fixed 0.16-second activation just as its recorded echo will.
 	_strike_remaining = 0.0
 	_knockback_remaining = GameplayConstants.KNOCKBACK_CONTROL_LOSS_DURATION
 	_protection_remaining = GameplayConstants.POST_HIT_PROTECTION_DURATION
